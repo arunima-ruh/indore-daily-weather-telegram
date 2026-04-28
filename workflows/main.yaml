@@ -1,0 +1,18 @@
+version: 1
+name: indore-daily-weather-telegram
+steps:
+  - id: data-writer
+    type: skill
+    skill: data-writer
+  - id: weather-forecast-fetcher
+    type: native-tool
+    tool: WebSearch
+    depends_on: [data-writer]
+  - id: weather-forecast-formatter
+    type: skill
+    skill: weather-forecast-formatter
+    depends_on: [weather-forecast-fetcher]
+  - id: telegram-notifier
+    type: native-tool
+    tool: message
+    depends_on: [weather-forecast-formatter]

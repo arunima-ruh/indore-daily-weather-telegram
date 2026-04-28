@@ -1,0 +1,40 @@
+{
+  "name": "indore-daily-weather-telegram",
+  "version": "1.0.0",
+  "description": "Send a daily Telegram weather forecast for Indore, India including today and tomorrow.",
+  "agent_metadata": {
+    "agent_name": "indore-daily-weather-telegram",
+    "agent_id": "indore-daily-weather-telegram",
+    "avatar": "\ud83c\udf24\ufe0f",
+    "tone": "Friendly and concise",
+    "domain": "Weather & Notifications",
+    "primary_users": "Personal daily use",
+    "automation_type": "scheduled_notification",
+    "schedule_description": "Daily at 10:00 AM IST",
+    "cron_expression": "Cron: 0 10 * * *"
+  },
+  "skills": [
+    "data-writer",
+    "result-query",
+    "github-action",
+    "weather-forecast-formatter"
+  ],
+  "workflows": {
+    "main": "workflows/main.yaml"
+  },
+  "cron": {
+    "indore-daily-weather-telegram": "cron/indore-daily-weather-telegram.json"
+  },
+  "env": {
+    "required": [
+      "PG_CONNECTION_STRING",
+      "ORG_ID",
+      "AGENT_ID",
+      "TELEGRAM_BOT_TOKEN",
+      "TELEGRAM_CHAT_ID",
+      "GITHUB_TOKEN",
+      "GITHUB_OWNER",
+      "AGENT_REPO_NAME"
+    ]
+  }
+}

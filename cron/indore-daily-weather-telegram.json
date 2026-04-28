@@ -1,0 +1,16 @@
+{
+  "name": "indore-daily-weather-telegram",
+  "enabled": true,
+  "schedule": {
+    "kind": "cron",
+    "expr": "Cron: 0 10 * * *",
+    "tz": "UTC"
+  },
+  "sessionTarget": "isolated",
+  "wakeMode": "now",
+  "payload": {
+    "kind": "agentTurn",
+    "message": "Run the indore-daily-weather-telegram workflow",
+    "timeoutSeconds": 600
+  }
+}

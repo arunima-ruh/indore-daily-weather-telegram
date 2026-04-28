@@ -1,0 +1,58 @@
+version: "1.0"
+agent_id: "indore-daily-weather-telegram"
+
+tables:
+  result_daily_forecasts:
+    description: "Stores the daily forecast content generated for the target location and send date."
+    writable: true
+    write_mode: upsert
+    columns:
+      id:
+        type: uuid
+        primary_key: true
+        auto_generate: true
+      run_id:
+        type: uuid
+        required: true
+        description: "Reference to the agent run"
+      location_name:
+        type: string
+        required: true
+        max_length: 120
+        description: "Target location for the forecast"
+      forecast_date:
+        type: string
+        required: true
+        max_length: 10
+        description: "Date the forecast applies to in YYYY-MM-DD format"
+      summary_text:
+        type: text
+        required: true
+        description: "Human-readable weather summary prepared for delivery"
+      min_temp_c:
+        type: float
+        required: false
+        description: "Forecast minimum temperature in Celsius"
+      max_temp_c:
+        type: float
+        required: false
+        description: "Forecast maximum temperature in Celsius"
+      condition_label:
+        type: string
+        required: false
+        max_length: 60
+        description: "Main forecast condition such as Sunny, Cloudy, or Rain"
+      forecast_payload:
+        type: jsonb
+        required: false
+        description: "Structured forecast data used to build the Telegram message"
+      computed_at:
+        type: datetime
+        required: false
+        auto_generate: true
+    conflict_columns:
+      - location_name
+      - forecast_date
+    indexes:
+      - columns: [location_name, forecast_date]
+        name: idx_result_daily_forecasts_location_name_forecast_date
